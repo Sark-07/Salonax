@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Plus, Clock, User, DollarSign } from 'lucide-react-native';
 import { Booking } from '@/types';
-import BookingModal from '../components/BookingModal';
+import BookingModal from '@/components/bookingModal';
 
 const mockBookings: Booking[] = [
   {

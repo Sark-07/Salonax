@@ -138,69 +138,85 @@ export default function BookingsScreen() {
   );
 
   const renderBookingCard = (booking: Booking) => (
-    <View key={booking.id} style={styles.bookingCard}>
-      <View style={styles.bookingHeader}>
-        <View style={styles.bookingInfo}>
-          <Text style={styles.customerName}>{booking.customerName}</Text>
-          <Text style={styles.serviceName}>{booking.service}</Text>
+    <View
+      key={booking.id}
+      className="bg-white rounded-xl p-4 mb-3 shadow-sm"
+      style={{
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+        elevation: 3,
+      }}
+    >
+      <View className="flex-row justify-between items-start mb-3">
+        <View className="flex-1">
+          <Text className="text-base font-semibold text-gray-900 mb-1">{booking.customerName}</Text>
+          <Text className="text-sm text-gray-500">{booking.service}</Text>
         </View>
-        <View style={[styles.statusBadge, { backgroundColor: `${getStatusColor(booking.status)}20` }]}>
-          <Text style={[styles.statusText, { color: getStatusColor(booking.status) }]}>
+        <View
+          className="px-2 py-1 rounded-lg"
+          style={{ backgroundColor: `${getStatusColor(booking.status)}20` }}
+        >
+          <Text
+            className="text-xs font-medium capitalize"
+            style={{ color: getStatusColor(booking.status) }}
+          >
             {booking.status}
           </Text>
         </View>
       </View>
 
-      <View style={styles.bookingDetails}>
-        <View style={styles.detailItem}>
+      <View className="flex-row justify-between">
+        <View className="flex-row items-center">
           <Clock size={16} color="#6B7280" />
-          <Text style={styles.detailText}>{booking.time}</Text>
+          <Text className="text-sm text-gray-500 ml-1">{booking.time}</Text>
         </View>
-        <View style={styles.detailItem}>
+        <View className="flex-row items-center">
           <User size={16} color="#6B7280" />
-          <Text style={styles.detailText}>{booking.duration} min</Text>
+          <Text className="text-sm text-gray-500 ml-1">{booking.duration} min</Text>
         </View>
-        <View style={styles.detailItem}>
+        <View className="flex-row items-center">
           <DollarSign size={16} color="#6B7280" />
-          <Text style={styles.detailText}>${booking.price}</Text>
+          <Text className="text-sm text-gray-500 ml-1">${booking.price}</Text>
         </View>
       </View>
     </View>
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Bookings</Text>
-        <TouchableOpacity style={styles.addButton} onPress={() => setModalVisible(true)}>
+    <SafeAreaView className="flex-1 bg-gray-50">
+      <View className="flex-row justify-between items-center px-4 py-3 bg-white border-b border-gray-200">
+        <Text className="text-xl font-bold text-gray-900">Bookings</Text>
+        <TouchableOpacity className="bg-purple-600 rounded-full p-2" onPress={() => setModalVisible(true)}>
           <Plus size={24} color="#FFFFFF" />
         </TouchableOpacity>
       </View>
 
       <ScrollView
-        style={styles.content}
+        className="flex-1 p-5"
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       >
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Today's Appointments</Text>
+        <View className="mb-6">
+          <Text className="text-lg font-semibold text-gray-900 mb-4">Today's Appointments</Text>
           {todaysBookings.length > 0 ? (
             todaysBookings.map(renderBookingCard)
           ) : (
-            <View style={styles.emptyState}>
-              <Text style={styles.emptyText}>No appointments for today</Text>
+            <View className="bg-white rounded-lg p-4">
+              <Text className="text-gray-500">No appointments for today</Text>
             </View>
           )}
         </View>
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Upcoming</Text>
+        <View className="mb-6">
+          <Text className="text-lg font-semibold text-gray-900 mb-4">Upcoming</Text>
           {upcomingBookings.length > 0 ? (
             upcomingBookings.map(renderBookingCard)
           ) : (
-            <View style={styles.emptyState}>
-              <Text style={styles.emptyText}>No upcoming appointments</Text>
+            <View className="bg-white rounded-lg p-4">
+              <Text className="text-gray-500">No upcoming appointments</Text>
             </View>
           )}
         </View>
@@ -227,112 +243,3 @@ export default function BookingsScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F9FAFB',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 24,
-    paddingVertical: 16,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-  },
-  title: {
-    fontSize: 24,
-    fontFamily: 'Inter-Bold',
-    color: '#1F2937',
-  },
-  addButton: {
-    width: 40,
-    height: 40,
-    backgroundColor: '#8B5CF6',
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  content: {
-    flex: 1,
-    padding: 24,
-  },
-  section: {
-    marginBottom: 32,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontFamily: 'Inter-SemiBold',
-    color: '#1F2937',
-    marginBottom: 16,
-  },
-  bookingCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 3,
-  },
-  bookingHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 12,
-  },
-  bookingInfo: {
-    flex: 1,
-  },
-  customerName: {
-    fontSize: 16,
-    fontFamily: 'Inter-SemiBold',
-    color: '#1F2937',
-    marginBottom: 4,
-  },
-  serviceName: {
-    fontSize: 14,
-    fontFamily: 'Inter-Regular',
-    color: '#6B7280',
-  },
-  statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-  },
-  statusText: {
-    fontSize: 12,
-    fontFamily: 'Inter-Medium',
-    textTransform: 'capitalize',
-  },
-  bookingDetails: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  detailItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  detailText: {
-    fontSize: 14,
-    fontFamily: 'Inter-Regular',
-    color: '#6B7280',
-    marginLeft: 4,
-  },
-  emptyState: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 32,
-    alignItems: 'center',
-  },
-  emptyText: {
-    fontSize: 16,
-    fontFamily: 'Inter-Regular',
-    color: '#6B7280',
-  },
-});

@@ -61,7 +61,7 @@ export default function BookingModal({
           </TouchableOpacity>
         </View>
 
-        <ScrollView className="px-6 py-6" contentContainerStyle={{ gap: 16 }}>
+        <ScrollView className="px-6 py-6" contentContainerStyle={{ gap: 16 }} showsVerticalScrollIndicator={false}>
           <View className="gap-2">
             <Text className="text-sm text-gray-800 font-medium">Customer</Text>
             <View className="border border-gray-200 rounded-xl overflow-hidden bg-white">
@@ -70,9 +70,21 @@ export default function BookingModal({
                 onValueChange={(itemValue: string) => setSelectedCustomer(itemValue)}
               >
                 {/* Replace with real customer options */}
-                <Picker.Item label="Customer 1" value="1" />
-                <Picker.Item label="Customer 2" value="2" />
-                <Picker.Item label="Other" value="other" />
+                <Picker.Item
+                  label="Select Customer"
+                  value="1"
+                  style={{ color: '#1F2937', fontSize: 16, fontFamily: 'Inter-Regular' }}
+                />
+                <Picker.Item
+                  label="Customer 1"
+                  value="2"
+                  style={{ color: '#1F2937', fontSize: 16, fontFamily: 'Inter-Regular' }}
+                />
+                <Picker.Item
+                  label="Customer 2"
+                  value="3"
+                  style={{ color: '#1F2937', fontSize: 16, fontFamily: 'Inter-Regular' }}
+                />
               </Picker>
             </View>
 
@@ -181,7 +193,7 @@ export default function BookingModal({
             </View>
           </View>
 
-          <View className="flex-row gap-3 justify-between mt-2">
+          <View className="flex-row gap-3 justify-between mb-10">
             <TouchableOpacity
               className="flex-1 border border-gray-200 rounded-xl py-3 items-center bg-white"
               onPress={() => setModalVisible(false)}
